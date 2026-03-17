@@ -1,0 +1,94 @@
+/* Base styles */
+body {
+    font-family: Arial, sans-serif;
+    margin: 20px;
+    line-height: 1.6;
+}
+
+h1, h2 {
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+/* Block, Inline, Inline-Block */
+.block {
+    display: block;
+    background: #f0a500;
+    padding: 10px;
+    margin-bottom: 5px;
+}
+
+.inline {
+    display: inline;
+    background: #00b4d8;
+    color: white;
+    padding: 5px;
+    margin-right: 5px;
+}
+
+.inline-block {
+    display: inline-block;
+    background: #90be6d;
+    color: white;
+    padding: 10px;
+    margin: 5px;
+}
+
+/* Table display */
+.table {
+    display: table;
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+}
+
+.table-row {
+    display: table-row;
+}
+
+.table-cell {
+    display: table-cell;
+    border: 1px solid #333;
+    padding: 10px;
+    text-align: center;
+}
+
+/* Responsive box demo */
+.responsive-box {
+    background: #ff6b6b;
+    color: white;
+    padding: 20px;
+    text-align: center;
+    transition: all 0.3s ease;
+}
+
+@media (min-width: 768px) {
+    .responsive-box {
+        display: inline-block;
+        width: 50%;
+    }
+}
+
+@media (min-width: 1024px) {
+    .responsive-box {
+        display: block;
+        width: 100%;
+    }
+}
+
+/* Hidden elements */
+.hide-mobile { display: block; }
+.hide-tablet { display: block; }
+.hide-desktop { display: block; }
+
+@media (max-width: 767px) {
+    .hide-mobile { display: none; }
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+    .hide-tablet { display: none; }
+}
+
+@media (min-width: 1024px) {
+    .hide-desktop { display: none; }
+}

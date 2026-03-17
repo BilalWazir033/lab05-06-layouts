@@ -1,0 +1,154 @@
+/* Responsive Table */
+.responsive-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.responsive-table th,
+.responsive-table td {
+    border: 1px solid #ccc;
+    padding: 10px;
+    text-align: left;
+}
+
+@media (max-width: 1024px) {
+    .responsive-table {
+        display: block;
+    }
+    .responsive-table thead {
+        display: none;
+    }
+    .responsive-table tr {
+        display: block;
+        margin-bottom: 15px;
+    }
+    .responsive-table td {
+        display: flex;
+        justify-content: space-between;
+        padding: 10px;
+        border-bottom: 1px solid #ccc;
+    }
+    .responsive-table td::before {
+        content: attr(data-label);
+        font-weight: bold;
+    }
+}
+
+/* Mobile single column */
+@media (max-width: 767px) {
+    .responsive-table td {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+/* Mobile-First Base */
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+}
+
+.landing-header {
+    background: #3498db;
+    color: #fff;
+    text-align: center;
+    padding: 15px;
+}
+
+.landing-nav a {
+    display: block;
+    margin: 5px 0;
+    color: #fff;
+    text-decoration: none;
+}
+
+.hero img {
+    width: 100%;
+    height: auto;
+}
+
+.features {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 10px;
+}
+
+.feature {
+    background: #f0f0f0;
+    padding: 20px;
+    text-align: center;
+}
+
+/* Tablet */
+@media (min-width: 768px) {
+    .landing-nav a {
+        display: inline-block;
+        margin: 0 10px;
+    }
+    .features {
+        flex-direction: row;
+    }
+    .feature {
+        flex: 1;
+    }
+}
+
+/* Desktop */
+@media (min-width: 1024px) {
+    body {
+        font-size: 18px;
+    }
+    .landing-header {
+        padding: 25px;
+    }
+}
+/* Mobile First (0px - 767px) */
+
+/* Tablet (768px and up) */
+@media (min-width: 768px) {
+    /* Tablet styles here */
+}
+
+/* Small Desktop (1024px and up) */
+@media (min-width: 1024px) {
+    /* Small desktop styles here */
+}
+
+/* Large Desktop (1200px and up) */
+@media (min-width: 1200px) {
+    /* Large desktop styles here */
+}
+
+/* Extra Large Desktop (1400px and up) */
+@media (min-width: 1400px) {
+    /* Extra large styles here */
+}
+/* Dark/Light mode */
+@media (prefers-color-scheme: dark) {
+    body {
+        background: #121212;
+        color: #f0f0f0;
+    }
+    a { color: #66ccff; }
+}
+
+/* Reduced motion for accessibility */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        transition: none !important;
+        animation: none !important;
+    }
+}
+
+/* High contrast mode */
+@media (prefers-contrast: more) {
+    body { background: #000; color: #fff; }
+    a { color: #ff0; }
+}
+
+/* Print media */
+@media print {
+    body { background: #fff; color: #000; }
+    nav, footer { display: none; }
+}

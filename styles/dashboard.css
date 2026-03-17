@@ -1,0 +1,45 @@
+/* Dashboard layout */
+.dashboard-container {
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    gap: 20px;
+    padding: 20px;
+}
+
+.dashboard-sidebar {
+    background: #f0f0f0;
+    padding: 20px;
+    position: fixed;
+    height: 100%;
+}
+
+.dashboard-main {
+    margin-left: 240px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.stat-card {
+    flex: 1 1 calc(50% - 15px);
+    background: #e0e0e0;
+    padding: 20px;
+    text-align: center;
+}
+
+/* Tablet */
+@media (max-width: 1024px) {
+    .dashboard-main {
+        margin-left: 0;
+    }
+
+    .stat-card {
+        flex: 1 1 100%;
+    }
+
+    .dashboard-sidebar {
+        position: static;
+        width: 100%;
+        height: auto;
+    }
+}

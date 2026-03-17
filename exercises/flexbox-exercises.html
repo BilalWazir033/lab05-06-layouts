@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flexbox Navigation System</title>
+    <link rel="stylesheet" href="../styles/flexbox.css">
+</head>
+<body>
+
+<header>
+    <div class="nav-container">
+        <h1 class="logo">My Website</h1>
+        <nav class="main-nav">
+            <ul>
+                <li><a href="#">Home</a></li>
+                <li>
+                    <a href="#">Services</a>
+                    <ul class="dropdown">
+                        <li><a href="#">Web Design</a></li>
+                        <li><a href="#">SEO</a></li>
+                        <li><a href="#">Marketing</a></li>
+                    </ul>
+                </li>
+                <li><a href="#">About</a></li>
+                <li><a href="#">Contact</a></li>
+            </ul>
+        </nav>
+        <button class="hamburger">&#9776;</button>
+    </div>
+</header>
+
+<div class="sidebar">
+    <ul>
+        <li><a href="#">Dashboard</a></li>
+        <li><a href="#">Reports</a></li>
+        <li><a href="#">Settings</a></li>
+        <li><a href="#">Profile</a></li>
+    </ul>
+</div>
+
+<main>
+    <h2>Welcome to Flexbox Navigation Demo</h2>
+    <p>This layout demonstrates a responsive navigation system with flexbox, dropdown menus, and a sidebar.</p>
+</main>
+
+<script>
+    const hamburger = document.querySelector('.hamburger');
+    const nav = document.querySelector('.main-nav');
+
+    hamburger.addEventListener('click', () => {
+        nav.classList.toggle('nav-active');
+    });
+</script>
+
+</body>
+</html>

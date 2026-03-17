@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Float-Based Magazine Layout</title>
+    <style>
+        /* Base styles */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            line-height: 1.6;
+        }
+
+        header, footer {
+            background: #333;
+            color: white;
+            text-align: center;
+            padding: 15px 0;
+        }
+
+        h1, h2, h3 {
+            margin: 10px 0;
+        }
+
+        /* Container layout using floats */
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 20px auto;
+            overflow: hidden; /* Clear floats */
+        }
+
+        .main-content {
+            float: left;
+            width: 70%;
+        }
+
+        .sidebar {
+            float: right;
+            width: 28%;
+            background: #f0f0f0;
+            padding: 15px;
+            box-sizing: border-box;
+        }
+
+        /* Articles and floated images */
+        article {
+            margin-bottom: 30px;
+        }
+
+        .float-left {
+            float: left;
+            margin-right: 15px;
+            margin-bottom: 10px;
+        }
+
+        .float-right {
+            float: right;
+            margin-left: 15px;
+            margin-bottom: 10px;
+        }
+
+        /* Clear floats after each article */
+        article::after {
+            content: "";
+            display: block;
+            clear: both;
+        }
+
+        /* Sidebar list styling */
+        .sidebar ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .sidebar li {
+            margin: 10px 0;
+        }
+
+        /* Footer */
+        footer {
+            margin-top: 20px;
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 767px) {
+            .main-content, .sidebar {
+                float: none;
+                width: 100%;
+            }
+
+            .float-left, .float-right {
+                float: none;
+                display: block;
+                margin: 0 auto 10px auto;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Magazine Layout using Floats</h1>
+    </header>
+
+    <div class="container">
+        <main class="main-content">
+            <article>
+                <h2>Article 1</h2>
+                <img src="https://via.placeholder.com/200" alt="Sample Image" class="float-left">
+                <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Quisque consequat nulla vel risus vehicula, a efficitur libero scelerisque. Donec ut lacus vel nulla cursus dapibus.</p>
+                <p>Fusce ac tellus a justo vulputate dapibus. Praesent nec erat a velit sollicitudin luctus. Vestibulum ut suscipit libero.</p>
+            </article>
+
+            <article>
+                <h2>Article 2</h2>
+                <img src="https://via.placeholder.com/200" alt="Sample Image" class="float-right">
+                <p>Morbi vitae libero id nisi dapibus ullamcorper. Integer fermentum, orci non tincidunt dapibus, leo elit sollicitudin lectus, at sodales velit urna nec magna.</p>
+                <p>Sed fermentum, sapien eget scelerisque posuere, lorem sem tincidunt nulla, a ullamcorper velit magna sed leo.</p>
+            </article>
+        </main>
+
+        <aside class="sidebar">
+            <h3>Sidebar</h3>
+            <ul>
+                <li>Popular Articles</li>
+                <li>Latest News</li>
+                <li>Trending Topics</li>
+                <li>Newsletter Signup</li>
+            </ul>
+        </aside>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Magazine Layout Demo</p>
+    </footer>
+</body>
+</html>

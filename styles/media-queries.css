@@ -1,0 +1,62 @@
+/* Base styles */
+.media-demo {
+    font-family: Arial, sans-serif;
+    text-align: center;
+    padding: 20px;
+}
+
+.demo-box {
+    background: #e0e0e0;
+    height: 200px;
+    margin: 20px auto;
+    transition: all 0.3s ease;
+}
+
+.demo-nav a {
+    display: inline-block;
+    margin: 5px;
+    padding: 10px;
+    background: #333;
+    color: white;
+    text-decoration: none;
+}
+
+/* Tablet */
+@media (min-width: 768px) {
+    .demo-box {
+        width: 60%;
+        height: 250px;
+    }
+
+    .demo-nav a {
+        padding: 15px 20px;
+    }
+}
+
+/* Small Desktop */
+@media (min-width: 1024px) {
+    .demo-box {
+        width: 50%;
+        height: 300px;
+    }
+
+    .demo-nav a {
+        padding: 20px 25px;
+    }
+}
+
+/* Large Desktop */
+@media (min-width: 1200px) {
+    .demo-box {
+        width: 40%;
+        height: 350px;
+    }
+}
+
+/* Extra Large */
+@media (min-width: 1400px) {
+    .demo-box {
+        width: 35%;
+        height: 400px;
+    }
+}

@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Positioning Challenge</title>
+    <style>
+        /* Base styles */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            line-height: 1.6;
+        }
+
+        header, footer {
+            background: #333;
+            color: white;
+            text-align: center;
+            padding: 15px 0;
+        }
+
+        /* Container layout */
+        .container {
+            display: flex;
+            max-width: 1200px;
+            margin: 20px auto;
+        }
+
+        /* Sticky Sidebar */
+        .sidebar {
+            position: sticky;
+            top: 20px;
+            width: 25%;
+            background: #f0f0f0;
+            padding: 15px;
+            box-sizing: border-box;
+            height: fit-content;
+        }
+
+        .sidebar ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .sidebar li {
+            margin: 10px 0;
+        }
+
+        /* Main content */
+        .main-content {
+            width: 70%;
+            margin-left: 5%;
+        }
+
+        /* Fixed Header */
+        .header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 100;
+        }
+
+        /* Push container below fixed header */
+        .container {
+            margin-top: 80px; /* same as header height */
+        }
+
+        /* Modal styles */
+        .modal {
+            display: none;
+            position: absolute;
+            top: 50px;
+            left: 50px;
+            width: 500px;
+            background: rgba(0, 0, 0, 0.6);
+            z-index: 200;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 20px;
+            position: relative;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        /* Footer */
+        footer {
+            margin-top: 20px;
+        }
+
+        /* Responsive behavior */
+        @media (max-width: 767px) {
+            .container {
+                flex-direction: column;
+                margin-top: 100px;
+            }
+
+            .sidebar, .main-content {
+                width: 100%;
+                margin-left: 0;
+            }
+
+            .header {
+                position: static;
+            }
+
+            /* Modal becomes full screen on mobile */
+            .modal {
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                display: none;
+            }
+
+            .modal-content {
+                width: 100%;
+                height: 100%;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                text-align: center;
+                padding: 20px;
+                box-sizing: border-box;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Fixed Header -->
+    <header class="header">
+        <h1>Positioning Challenge</h1>
+    </header>
+
+    <div class="container">
+        <!-- Sticky Sidebar -->
+        <aside class="sidebar">
+            <h3>Sticky Sidebar</h3>
+            <ul>
+                <li>Navigation 1</li>
+                <li>Navigation 2</li>
+                <li>Navigation 3</li>
+                <li>Navigation 4</li>
+            </ul>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <article>
+                <h2>Main Article</h2>
+                <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla venenatis justo non sapien blandit, vel fermentum purus tempor.</p>
+                <p>Praesent vel magna eu metus laoreet dapibus. Donec luctus risus nec nisi dictum, eget ullamcorper arcu tristique.</p>
+
+                <!-- Modal Trigger -->
+                <button class="open-modal">Open Modal</button>
+            </article>
+        </main>
+    </div>
+
+    <!-- Absolutely Positioned Modal -->
+    <div class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2>Modal Dialog</h2>
+            <p>This modal is absolutely positioned and becomes full-screen on mobile.</p>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Positioning Demo</p>
+    </footer>
+
+    <script>
+        const modal = document.querySelector('.modal');
+        const openBtn = document.querySelector('.open-modal');
+        const closeBtn = document.querySelector('.close-modal');
+
+        openBtn.addEventListener('click', () => {
+            modal.style.display = 'block';
+        });
+
+        closeBtn.addEventListener('click', () => {
+            modal.style.display = 'none';
+        });
+
+        window.addEventListener('click', (e) => {
+            if (e.target === modal) {
+                modal.style.display = 'none';
+            }
+        });
+    </script>
+</body>
+</html>
